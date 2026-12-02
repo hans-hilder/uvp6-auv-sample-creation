@@ -16,7 +16,7 @@ data as simple CSV files.
   (231 MB): ALR CTD and NAV files, a complete UVP6 project, and the outputs of a run (sample
   file, phase netCDFs, CTD files and figures). Running it again archives these outputs.
 - **Details** (settings, outputs, quality-control figures): [docs/details.md](docs/details.md).
-- **Credit**: Code within [UVP_toolbox_Python/uvp_toolbox] is a direct Python translation from the MATLAB code of [uvp_toolbox](https://github.com/ecotaxa/UVP_toolbox) by [C Catalano](https://github.com/ccatalano).
+- **Credit**: Code within [UVP_toolbox_Python/uvp_toolbox](UVP_toolbox_Python/uvp_toolbox) is a direct Python translation from the MATLAB code of [uvp_toolbox](https://github.com/ecotaxa/UVP_toolbox) by [C Catalano](https://github.com/ccatalano).
 
 ## Install (once, Windows)
 
