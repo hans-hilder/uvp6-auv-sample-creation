@@ -18,7 +18,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6724-9095"
     affiliation: "National Oceanography Centre, Southampton, UK"
 version: "1.0"
-license: MIT
+license: GPL-3.0
 repository-code: "https://github.com/hans-hilder/uvp6-auv-sample-creation"
 keywords:
   - UVP6
