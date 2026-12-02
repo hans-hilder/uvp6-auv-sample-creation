@@ -17,4 +17,4 @@ The package mirrors the MATLAB layout so each function can be traced back:
 from .create_samples import create_samples
 
 __all__ = ["create_samples"]
-__version__ = "0.1.0"
+__version__ = "1.0"  # version of the whole AUV-UVP6 pipeline, shown by the app and the script

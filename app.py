@@ -25,6 +25,7 @@ import auv_data
 import auv_plots
 from uvp_toolbox.create_samples import create_samples
 from uvp_toolbox.figure_layout import FIGURES, figure_path
+from uvp_toolbox import __version__
 from uvp_toolbox.prompts import NullPrompter
 
 UVP_PROJECT_DIRS = ("calibration", "config", "CTDdata", "doc", "ecodata",
@@ -32,7 +33,7 @@ UVP_PROJECT_DIRS = ("calibration", "config", "CTDdata", "doc", "ecodata",
 ALR_FORMAT, CSV_FORMAT = "ALR CTD and NAV files", "Simple CSV files (any AUV)"
 BUTTON_WIDTH = 420  # px, the Run and Download buttons
 
-st.set_page_config(page_title="AUV–UVP6 pipeline", page_icon=Image.open(REPO / "auv_app.ico"), layout="wide")
+st.set_page_config(page_title=f"AUV–UVP6 pipeline v{__version__}", page_icon=Image.open(REPO / "auv_app.ico"), layout="wide")
 
 
 # ---------------------------------------------------------------- folders
@@ -237,7 +238,15 @@ def capture(log, step):
 
 
 # ---------------------------------------------------------------- page
-st.title("AUV–UVP6 sample creation")
+st.title(f"AUV–UVP6 sample creation v{__version__}")
+
+
+@st.cache_resource
+def announce_version():
+    print(f"AUV-UVP6 app v{__version__}")  # once, in the console window of start_app.bat
+
+
+announce_version()
 st.caption("Creates the UVPapp sample file of a UVP6 deployment on an autonomous underwater vehicle (AUV), "
            "such as the Autosub Long Range (ALR), from the AUV data (ALR CTD and navigation files, or simple "
            "CSV files) and the UVP6 project. Everything runs on this computer.")

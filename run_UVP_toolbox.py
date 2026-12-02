@@ -16,7 +16,10 @@ import auv_data
 import auv_plots
 from uvp_toolbox.create_samples import create_samples
 from uvp_toolbox.figure_layout import figure_path
+from uvp_toolbox import __version__
 from uvp_toolbox.prompts import TkPrompter
+
+print(f"AUV-UVP6 pipeline v{__version__}")
 
 # Name and serial number of the AUV (letters, digits, _): starts the netCDF and figure names, names the
 # meta/auv_meta_<name> folder and is written to the sample file, e.g. "ALR004"
