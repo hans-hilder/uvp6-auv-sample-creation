@@ -11,7 +11,7 @@ data as simple CSV files.
 - **Authors**: Hans Hilder ([ORCID 0009-0008-8882-0754](https://orcid.org/0009-0008-8882-0754)) and Amanda Elineau
   ([ORCID 0000-0001-6724-9095](https://orcid.org/0000-0001-6724-9095)), National Oceanography Centre, Southampton, UK.
   To cite the code, use **Cite this repository** on this page ([`CITATION.cff`](CITATION.cff)).
-- **Protocol**: to be published in the [Ocean Best Practices System](https://repository.oceanbestpractices.org) (DOI to come).
+- **Protocol**: Published in the [Ocean Best Practices System](https://repository.oceanbestpractices.org), available at https://doi.org/10.25607/OBP-2074.
 - **Demo data**: [ALR4_demo.zip](https://github.com/hans-hilder/uvp6-auv-sample-creation/releases/tag/v1.0_demodataset)
   (231 MB): ALR CTD and NAV files, a complete UVP6 project, and the outputs of a run (sample
   file, phase netCDFs, CTD files and figures). Running it again archives these outputs.
