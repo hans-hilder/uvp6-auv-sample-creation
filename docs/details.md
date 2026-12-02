@@ -19,8 +19,9 @@ netCDF file.
 
 **Other AUVs (or ALR data exported to CSV)**: one or more simple CSV files (`AUV_DATA_FORMAT =
 "CSV"` in the script, "Simple CSV files (any AUV)" in the app). Each file has a header line and the
-columns below; names are case-insensitive, other columns are ignored, several files are merged and
-sorted by time. In the app, **Browse…** chooses the CSV file (or type the path of a folder: every
+columns below. The names must be exactly these (case-insensitive; e.g. `Date`, `Latitude [degrees_north]`
+or `Depth [m]` are not recognised: rename them first), other columns are ignored, several files are
+merged and sorted by time. In the app, **Browse…** chooses the CSV file (or type the path of a folder: every
 `.csv` file in it is read); a single CSV file placed directly in the deployment folder, or a
 `<AUV name>_csv_data` folder, is found automatically. In the script, cell 1 asks for the file(s).
 
@@ -28,9 +29,10 @@ sorted by time. In the app, **Browse…** chooses the CSV file (or type the path
 | --- | --- | --- |
 | `time` | Unix time in s, or ISO 8601 date-time in UTC (`2024-06-11T03:34:00Z`) | required |
 | `pressure` or `depth` | dbar, or m (pressure is used when both are given; otherwise the pressure is computed from the depth with TEOS-10, `gsw.p_from_z`) | required |
-| `pitch` | degrees (converted to radians, the unit of the ALR navigation files and of the detection thresholds) | required |
+| `pitch` | **degrees** (converted to radians, the unit of the ALR navigation files and of the detection thresholds). A pitch already in radians (values of a few hundredths, e.g. 0.05) is divided by 57.3 again: the phases are then wrong without any error, so convert it to degrees first | required |
 | `latitude`, `longitude` | decimal degrees | required |
-| `temperature`, `conductivity`, `oxygen`, `roll` | as in the ALR files | optional, kept in the netCDF and CTD files |
+| `roll` | degrees (converted to radians, as pitch) | optional, kept in the netCDF and CTD files |
+| `temperature`, `conductivity`, `oxygen` | copied without unit conversion | optional, kept in the netCDF and CTD files |
 
 ```
 time,pressure,pitch,latitude,longitude

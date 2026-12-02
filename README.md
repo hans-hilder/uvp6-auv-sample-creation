@@ -79,7 +79,11 @@ Close UVPapp before running cell 4.
     └── CTDdata/*.ctd                        one CTD file per sample (written)
 ```
 
-The simple CSV files have the columns `time`, `pressure` (or `depth`), `pitch`, `latitude`,
-`longitude` (see [docs/details.md](docs/details.md#data)).
+The simple CSV files must have a header line with exactly these column names (case-insensitive):
+`time` (Unix s or ISO 8601 UTC), `pressure` (dbar) or `depth` (m), `pitch` (**degrees**), `latitude`
+and `longitude` (decimal degrees). Rename the columns of other exports first (e.g. `Date`,
+`Latitude [degrees_north]` or `Depth [m]` are not recognised), and convert pitch to degrees if it
+is in radians: the pipeline converts it from degrees, so a pitch in radians gives wrong phases
+without any error. See [docs/details.md](docs/details.md#data).
 
 Files of a previous run are moved to `archives/` folders, not overwritten.
